@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Natale nel Regno dei Biscotti 🎄🍪</title>
+
+  <!-- Font natalizio e leggibile da Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --choco-dark: #1e0f0a;
+      --choco-mid: #4a2518;
+      --choco-deep: #2b160e;
+      --caramel: #d4a373;
+      --gold: #f4c95d;
+      --cream: #fdf6e3;
+      --cream-soft: #fffaf0;
+      --xmas-red: #c1121f;
+      --xmas-red-dark: #8e0d17;
+      --xmas-green: #2d6a4f;
+      --ink: #3a1f14;
+      --ink-soft: #6c4331;
+      --shadow-warm: 0 18px 45px rgba(15, 6, 3, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top center, #5a2e1e 0%, var(--choco-mid) 35%, var(--choco-deep) 70%, var(--choco-dark) 100%);
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(18px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
+    }
+
+    /* Lucine natalizie in alto */
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 3;
+      padding-top: env(safe-area-inset-top);
+    }
+    .garland::before {
+      content: "";
+      position: absolute;
+      top: calc(env(safe-area-inset-top) + 6px);
+      left: -10px;
+      right: -10px;
+      height: 3px;
+      background: #1a0d08;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    }
+    .bulb {
+      width: 12px;
+      height: 16px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 8px;
+      position: relative;
+      animation: twinkle 1.8s infinite ease-in-out alternate;
+    }
+    .bulb.gold { background: var(--gold); box-shadow: 0 0 12px var(--gold), 0 0 22px rgba(244,201,93,0.7); }
+    .bulb.red { background: #ff4d5a; box-shadow: 0 0 12px #ff4d5a, 0 0 22px rgba(255,77,90,0.7); animation-delay: 0.4s; }
+    .bulb.cream { background: #fff3d1; box-shadow: 0 0 12px #fff3d1, 0 0 22px rgba(255,243,209,0.7); animation-delay: 0.8s; }
+    .bulb.green { background: #52b788; box-shadow: 0 0 12px #52b788, 0 0 22px rgba(82,183,136,0.7); animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.55; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Sfondo animato: neve, biscotti e stelline */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Effetto coriandoli/esplosione */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Contenitore principale */
+    .app-shell {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 440px;
+      margin: auto;
+      padding-top: 18px;
+    }
+
+    /* Card stile biscotto glassato/crema */
+    .card {
+      position: relative;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.9), transparent 55%),
+        linear-gradient(180deg, var(--cream-soft) 0%, var(--cream) 100%);
+      border: 4px solid var(--caramel);
+      border-radius: 30px;
+      padding: 28px 22px 24px;
+      box-shadow:
+        var(--shadow-warm),
+        inset 0 0 0 3px rgba(244, 201, 93, 0.35),
+        inset 0 -8px 20px rgba(212, 163, 115, 0.25);
+      text-align: center;
+      overflow: hidden;
+      animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Decorazione gocce di cioccolato agli angoli della card */
+    .card::before,
+    .card::after {
+      content: "🍪";
+      position: absolute;
+      font-size: 22px;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+    .card::before { top: 12px; left: 14px; transform: rotate(-18deg); }
+    .card::after { top: 12px; right: 14px; transform: rotate(22deg); }
+
+    /* Fascia natalizia superiore */
+    .candy-stripe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--xmas-red),
+        var(--xmas-red) 12px,
+        #fff5e6 12px,
+        #fff5e6 24px,
+        var(--gold) 24px,
+        var(--gold) 30px
+      );
+    }
+
+    @keyframes cardEnter {
+      0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .screen {
+      display: none;
+    }
+    .screen.active {
+      display: block;
+      animation: fadeSlide 0.42s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--xmas-red), var(--xmas-red-dark));
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 14px rgba(193, 18, 31, 0.3);
+    }
+
+    .hero-emoji {
+      font-size: 56px;
+      line-height: 1.1;
+      margin: 6px 0 10px;
+      filter: drop-shadow(0 8px 12px rgba(74, 37, 24, 0.25));
+      animation: gentleBounce 2.6s ease-in-out infinite;
+    }
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.7rem, 6vw, 2.05rem);
+      color: var(--choco-deep);
+      margin: 0 0 12px;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      margin: 0 0 22px;
+      font-weight: 500;
+    }
+
+    /* Pulsanti principali golosi */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 16px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(180deg, #d62828 0%, var(--xmas-red) 55%, var(--xmas-red-dark) 100%);
+      box-shadow:
+        0 6px 0 #66070d,
+        0 12px 22px rgba(193, 18, 31, 0.38);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .btn-primary:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #66070d, 0 6px 12px rgba(193, 18, 31, 0.28);
+    }
+
+    .btn-choco {
+      background: linear-gradient(180deg, #6e3b28 0%, #4a2518 65%, #31170e 100%);
+      box-shadow: 0 6px 0 #1e0f0a, 0 12px 22px rgba(43, 22, 14, 0.35);
+    }
+    .btn-choco:active {
+      box-shadow: 0 2px 0 #1e0f0a, 0 6px 12px rgba(43, 22, 14, 0.25);
+    }
+
+    /* Barra di progresso quiz */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: rgba(74, 37, 24, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid rgba(212, 163, 115, 0.55);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--caramel), var(--gold), var(--xmas-red));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .question-text {
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--choco-deep);
+      margin: 8px 0 18px;
+      line-height: 1.35;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2.5px solid rgba(212, 163, 115, 0.75);
+      background: #fffdf8;
+      color: var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(212, 163, 115, 0.45);
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .option-btn:active {
+      transform: scale(0.98);
+    }
+    .option-btn.correct {
+      background: #e6f6ec;
+      border-color: var(--xmas-green);
+      color: #1b4332;
+      box-shadow: 0 4px 0 rgba(45, 106, 79, 0.4);
+    }
+    .option-btn.wrong {
+      background: #fdeaea;
+      border-color: var(--xmas-red);
+      color: #7f1d1d;
+      animation: shake 0.35s ease;
+    }
+    .option-dot {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(212, 163, 115, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .feedback-box {
+      min-height: 28px;
+      margin-top: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--xmas-red-dark);
+    }
+    .feedback-box.ok {
+      color: var(--xmas-green);
+    }
+
+    /* Pacco regalo animato */
+    .gift-stage {
+      margin: 14px auto 12px;
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+    .gift-box {
+      position: relative;
+      width: 132px;
+      height: 112px;
+      animation: giftWiggle 1.7s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+    .gift-box:active {
+      transform: scale(0.94);
+    }
+    @keyframes giftWiggle {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      15% { transform: rotate(-4deg) translateY(-3px); }
+      30% { transform: rotate(4deg) translateY(-3px); }
+      45% { transform: rotate(-3deg) translateY(0); }
+      60% { transform: rotate(3deg) translateY(0); }
+      75% { transform: rotate(0deg); }
+    }
+
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      left: 6px;
+      width: 120px;
+      height: 82px;
+      background: linear-gradient(135deg, #d62828 0%, var(--xmas-red) 60%, var(--xmas-red-dark) 100%);
+      border-radius: 10px 10px 14px 14px;
+      box-shadow: 0 12px 20px rgba(74, 37, 24, 0.35), inset 0 -6px 10px rgba(0,0,0,0.18);
+    }
+    .gift-body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 22px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #ffe08a 0%, var(--gold) 100%);
+    }
+    .gift-lid {
+      position: absolute;
+      top: 8px;
+      left: 0;
+      width: 132px;
+      height: 28px;
+      background: linear-gradient(135deg, #e63946 0%, var(--xmas-red) 100%);
+      border-radius: 8px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.25);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 22px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #ffe08a 0%, var(--gold) 100%);
+    }
+    .gift-bow {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 38px;
+      filter: drop-shadow(0 4px 4px rgba(0,0,0,0.25));
+    }
+    .gift-box.opening .gift-lid {
+      transform: translateY(-65px) rotate(-22deg);
+      opacity: 0;
+    }
+    .tap-hint {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(244, 201, 93, 0.32);
+      color: var(--choco-deep);
+      font-weight: 700;
+      font-size: 0.94rem;
+      animation: pulseText 1.6s infinite ease-in-out;
+    }
+    @keyframes pulseText {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Schermata finale */
+    .final-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.55rem, 6vw, 1.95rem);
+      color: var(--xmas-red-dark);
+      line-height: 1.25;
+      margin: 8px 0 14px;
+    }
+    .paris-card {
+      background: linear-gradient(135deg, #3a1f14 0%, #5c2c1b 100%);
+      color: var(--cream);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin: 14px 0 20px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 24px rgba(43, 22, 14, 0.35);
+    }
+    .paris-icons {
+      font-size: 42px;
+      margin-bottom: 6px;
+    }
+    .paris-card p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #fff3dc;
+    }
+
+    /* Controllo audio discreto */
+    .audio-toggle {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      z-index: 30;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: rgba(43, 22, 14, 0.85);
+      color: var(--cream);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+      transition: transform 0.15s ease;
+    }
+    .audio-toggle:active {
+      transform: scale(0.92);
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: rgba(253, 246, 227, 0.72);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Lucine natalizie -->
+  <div class="garland" aria-hidden="true">
+    <span class="bulb gold"></span>
+    <span class="bulb red"></span>
+    <span class="bulb cream"></span>
+    <span class="bulb green"></span>
+    <span class="bulb gold"></span>
+    <span class="bulb red"></span>
+    <span class="bulb cream"></span>
+    <span class="bulb green"></span>
+    <span class="bulb gold"></span>
+  </div>
+
+  <!-- Canvas animazioni sfondo ed esplosione coriandoli -->
+  <canvas id="bg-canvas"></canvas>
+  <canvas id="fx-canvas"></canvas>
+
+  <main class="app-shell">
+    <section class="card">
+      <div class="candy-stripe"></div>
+
+      <!-- 1. SCHERMATA INIZIALE -->
+      <div id="screen-start" class="screen active">
+        <div class="hero-badge">🎄 Speciale Natale &amp; Cioccolato 🍫</div>
+        <div class="hero-emoji">🍪</div>
+        <h1>Il Regno dei Biscotti</h1>
+        <p class="subtitle">Salve B Panzius ll, sei pronto a partecipare ad un breve quiz per dimostrare la tua fedeltá al regno dei biscotti ?</p>
+        <button id="btn-start" class="btn-primary" type="button">Inizia il Quiz 🍪</button>
+      </div>
+
+      <!-- 2. SCHERMATA QUIZ -->
+      <div id="screen-quiz" class="screen">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="q-counter">Domanda 1 di 4</span>
+            <span>🎄🍪🍫</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <h2 id="question-text" class="question-text"></h2>
+        <div id="options-list" class="options-list"></div>
+        <div id="feedback-box" class="feedback-box"></div>
+      </div>
+
+      <!-- 3. SCHERMATA PACCO REGALO -->
+      <div id="screen-gift" class="screen">
+        <div class="hero-badge">🏆 Missione Completata!</div>
+        <p class="subtitle" style="margin-bottom: 10px; color: #3a1f14; font-weight: 600;">
+          Complimenti Little B, sei davvero il miglior vice che si possa desiderare, è ora di scartare il tuo regalo
+        </p>
+
+        <div id="gift-trigger" class="gift-stage" role="button" aria-label="Tocca il pacco per aprirlo">
+          <div id="gift-box" class="gift-box">
+            <div class="gift-body"></div>
+            <div class="gift-lid">
+              <div class="gift-bow">🎀</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tap-hint">Tocca il pacco per aprirlo!</div>
+      </div>
+
+      <!-- 4. SCHERMATA FINALE -->
+      <div id="screen-final" class="screen">
+        <div class="hero-badge">✨ Sorpresa Svelata ✨</div>
+        <h2 class="final-title">🎄 Buon Natale! Si parte per PARIGI! 🗼✨</h2>
+
+        <div class="paris-card">
+          <div class="paris-icons">🗼🥐🍫🎄</div>
+          <p>
+            Prepara la valigia, la sciarpa calda e tanta voglia di croissant e cioccolata calda:
+            il nostro magico Natale nella città più romantica del mondo ci aspetta!
+          </p>
+        </div>
+
+        <button id="btn-replay" class="btn-primary btn-choco" type="button">Rigioca 🍪</button>
+      </div>
+    </section>
+
+    <div class="footer-note">Fatto con ❤️, cacao e un pizzico di magia natalizia</div>
+  </main>
+
+  <button id="audio-toggle" class="audio-toggle" type="button" aria-label="Attiva o disattiva audio">🔊</button>
+
+  <script>
+    // Domande personalizzate del quiz
+    const QUIZ_DATA = [
+      {
+        question: "Quale è la pizza piú buona al mondo ?",
+        options: [
+          "Napoletana",
+          "Romana",
+          "Surgelata",
+          "Americana"
+        ],
+        correctIndex: 2,
+        wrongFeedback: "Mmm... sicuro sicuro? Riprova, pensa a quella che va dritta dal freezer al forno! 🍕❄️",
+        rightFeedback: "Esatto! La pizza surgelata non si batte! 👑🍕"
+      },
+      {
+        question: "Qual è il gioco più fastidioso della storia della Terra?",
+        options: [
+          "Mario Bros",
+          "Overcooked",
+          "It Takes Two",
+          "Harry Potter"
+        ],
+        correctIndex: 1,
+        wrongFeedback: "Nope! Ce n'è uno che fa volare i piatti e perdere la pazienza... 😅",
+        rightFeedback: "Sììì! Brucia tutto, mancano i piatti, AIUTO! 🔥🍳"
+      },
+      {
+        question: "Qual è il superpotere segreto di B Panzius II?",
+        options: [
+          "Volare",
+          "Leggere nel pensiero",
+          "Dormire per ore infinite",
+          "Cucinare senza bruciare nulla"
+        ],
+        correctIndex: 2,
+        wrongFeedback: "Quasi! Pensa a cosa sa fare meglio sotto le coperte al caldo... 😴",
+        rightFeedback: "Confermato! Record mondiale assoluto di pisolini! 💤✨"
+      },
+      {
+        question: "Quale è il fastidio piú grande che si può dare ?",
+        options: [
+          "Fastidio Supremo",
+          "Super Fastidio",
+          "Grande Fastidio",
+          "Fastidio Fastidioso"
+        ],
+        correctIndex: 0,
+        wrongFeedback: "Quasi, ma serve il livello massimo assoluto! Riprova! 😈",
+        rightFeedback: "Perfetto! Fastidio Supremo confermato! 🏆✨"
+      }
+    ];
+
+    // Stato del gioco
+    let currentIndex = 0;
+    let isLocked = false;
+    let audioEnabled = true;
+    let audioCtx = null;
+    let musicStarted = false;
+    let musicTimer = null;
+    let melodyStep = 0;
+
+    // Elementi DOM
+    const screens = {
+      start: document.getElementById('screen-start'),
+      quiz: document.getElementById('screen-quiz'),
+      gift: document.getElementById('screen-gift'),
+      final: document.getElementById('screen-final')
+    };
+    const btnStart = document.getElementById('btn-start');
+    const btnReplay = document.getElementById('btn-replay');
+    const qCounter = document.getElementById('q-counter');
+    const progressFill = document.getElementById('progress-fill');
+    const questionText = document.getElementById('question-text');
+    const optionsList = document.getElementById('options-list');
+    const feedbackBox = document.getElementById('feedback-box');
+    const giftTrigger = document.getElementById('gift-trigger');
+    const giftBox = document.getElementById('gift-box');
+    const audioToggle = document.getElementById('audio-toggle');
+
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      screens[name].classList.add('active');
+    }
+
+    // Audio dolce con Web Audio API (nessun file esterno richiesto)
+    function ensureAudio() {
+      if (!audioEnabled) return null;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    // Melodia carillon "Jingle Bells" (frequenze in Hz, durata in secondi)
+    const JINGLE_BELLS = [
+      // E E E | E E E
+      [659.25, 0.30], [659.25, 0.30], [659.25, 0.60],
+      [659.25, 0.30], [659.25, 0.30], [659.25, 0.60],
+      // E G C D E
+      [659.25, 0.30], [783.99, 0.30], [523.25, 0.42], [587.33, 0.18], [659.25, 1.00],
+      // F F F F | F E E E E
+      [698.46, 0.30], [698.46, 0.30], [698.46, 0.42], [698.46, 0.18],
+      [698.46, 0.30], [659.25, 0.30], [659.25, 0.30], [659.25, 0.15], [659.25, 0.15],
+      // E D D E D | G
+      [659.25, 0.30], [587.33, 0.30], [587.33, 0.30], [659.25, 0.30], [587.33, 0.55], [783.99, 0.55],
+      // E E E | E E E
+      [659.25, 0.30], [659.25, 0.30], [659.25, 0.60],
+      [659.25, 0.30], [659.25, 0.30], [659.25, 0.60],
+      // E G C D E
+      [659.25, 0.30], [783.99, 0.30], [523.25, 0.42], [587.33, 0.18], [659.25, 1.00],
+      // F F F F | F E E E
+      [698.46, 0.30], [698.46, 0.30], [698.46, 0.42], [698.46, 0.18],
+      [698.46, 0.30], [659.25, 0.30], [659.25, 0.30], [659.25, 0.15], [659.25, 0.15],
+      // G G F D C
+      [783.99, 0.30], [783.99, 0.30], [698.46, 0.30], [587.33, 0.30], [523.25, 1.10],
+      // Pausa breve prima del loop
+      [0, 0.45]
+    ];
+
+    function playCarillonNote(freq, duration) {
+      if (!audioEnabled || freq === 0) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      // Suono dolce tipo carillon / celesta (onda sinusoidale + armonica acuta)
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const gain2 = ctx.createGain();
+      gain2.gain.setValueAtTime(0.18, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.032, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(duration * 1.4, 0.45));
+
+      osc1.connect(gain);
+      osc2.connect(gain2);
+      gain2.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      const stopTime = now + Math.max(duration * 1.45, 0.5);
+      osc1.stop(stopTime);
+      osc2.stop(stopTime);
+    }
+
+    function scheduleNextNote() {
+      if (!audioEnabled) return;
+      const [freq, dur] = JINGLE_BELLS[melodyStep];
+      playCarillonNote(freq, dur);
+      melodyStep = (melodyStep + 1) % JINGLE_BELLS.length;
+      musicTimer = setTimeout(scheduleNextNote, dur * 1000);
+    }
+
+    function startCarillon() {
+      if (musicStarted || !audioEnabled) return;
+      ensureAudio();
+      musicStarted = true;
+      melodyStep = 0;
+      scheduleNextNote();
+    }
+
+    function stopCarillon() {
+      if (musicTimer) {
+        clearTimeout(musicTimer);
+        musicTimer = null;
+      }
+      musicStarted = false;
+    }
+
+    function playTone(freq, duration, type = 'sine', volume = 0.08, delay = 0) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 0.14, 'triangle', 0.09, 0);
+      playTone(659.25, 0.14, 'triangle', 0.09, 0.09);
+      playTone(783.99, 0.24, 'triangle', 0.1, 0.18);
+    }
+
+    function playWrongSound() {
+      playTone(220, 0.15, 'sawtooth', 0.05, 0);
+      playTone(180, 0.22, 'sawtooth', 0.05, 0.11);
+    }
+
+    function playFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => playTone(n, 0.32, 'triangle', 0.1, i * 0.1));
+    }
+
+    function vibrate(pattern) {
+      if (navigator.vibrate) navigator.vibrate(pattern);
+    }
+
+    audioToggle.addEventListener('click', () => {
+      audioEnabled = !audioEnabled;
+      audioToggle.textContent = audioEnabled ? '🔊' : '🔇';
+      if (audioEnabled) {
+        ensureAudio();
+        startCarillon();
+      } else {
+        stopCarillon();
+      }
+    });
+
+    // Avvio quiz
+    btnStart.addEventListener('click', () => {
+      ensureAudio();
+      startCarillon();
+      playTone(587.33, 0.12, 'triangle', 0.08);
+      currentIndex = 0;
+      showScreen('quiz');
+      renderQuestion();
+    });
+
+    btnReplay.addEventListener('click', () => {
+      playTone(523.25, 0.12, 'triangle', 0.08);
+      currentIndex = 0;
+      giftBox.classList.remove('opening');
+      showScreen('start');
+    });
+
+    function renderQuestion() {
+      isLocked = false;
+      const item = QUIZ_DATA[currentIndex];
+      const total = QUIZ_DATA.length;
+
+      qCounter.textContent = `Domanda ${currentIndex + 1} di ${total}`;
+      progressFill.style.width = `${((currentIndex + 1) / total) * 100}%`;
+      questionText.textContent = item.question;
+      feedbackBox.textContent = '';
+      feedbackBox.className = 'feedback-box';
+      optionsList.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-dot">${letters[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener('click', () => handleAnswer(idx, btn));
+        optionsList.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx, btn) {
+      if (isLocked) return;
+      const item = QUIZ_DATA[currentIndex];
+
+      if (selectedIdx === item.correctIndex) {
+        isLocked = true;
+        btn.classList.add('correct');
+        feedbackBox.textContent = item.rightFeedback;
+        feedbackBox.className = 'feedback-box ok';
+        playSuccessSound();
+        vibrate([25, 40, 25]);
+        burstConfetti(38);
+
+        setTimeout(() => {
+          currentIndex += 1;
+          if (currentIndex < QUIZ_DATA.length) {
+            renderQuestion();
+          } else {
+            showScreen('gift');
+          }
+        }, 1050);
+      } else {
+        btn.classList.remove('wrong');
+        void btn.offsetWidth; // riavvia animazione shake
+        btn.classList.add('wrong');
+        feedbackBox.textContent = item.wrongFeedback;
+        feedbackBox.className = 'feedback-box';
+        playWrongSound();
+        vibrate(50);
+      }
+    }
+
+    // Apertura pacco regalo
+    giftTrigger.addEventListener('click', () => {
+      if (giftBox.classList.contains('opening')) return;
+      giftBox.classList.add('opening');
+      playFanfare();
+      vibrate([30, 50, 30, 50, 60]);
+      burstConfetti(110, true);
+
+      setTimeout(() => {
+        showScreen('final');
+        burstConfetti(70, false);
+      }, 650);
+    });
+
+    // -----------------------------
+    // ANIMAZIONE SFONDO (Neve + Cookies + Stelline)
+    // -----------------------------
+    const bgCanvas = document.getElementById('bg-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgW = 0, bgH = 0;
+    const bgItems = [];
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      bgW = window.innerWidth;
+      bgH = window.innerHeight;
+      bgCanvas.width = bgW * dpr;
+      bgCanvas.height = bgH * dpr;
+      bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      fxCanvas.width = bgW * dpr;
+      fxCanvas.height = bgH * dpr;
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createBgItems() {
+      bgItems.length = 0;
+      const count = Math.min(48, Math.max(28, Math.floor(window.innerWidth / 10)));
+      for (let i = 0; i < count; i++) {
+        const roll = Math.random();
+        let kind = 'snow';
+        if (roll > 0.72) kind = 'cookie';
+        else if (roll > 0.54) kind = 'star';
+
+        bgItems.push({
+          x: Math.random() * bgW,
+          y: Math.random() * bgH,
+          size: kind === 'cookie' ? 14 + Math.random() * 10 : (kind === 'star' ? 10 + Math.random() * 8 : 2.5 + Math.random() * 3.5),
+          speedY: 0.45 + Math.random() * 1.1,
+          drift: (Math.random() - 0.5) * 0.5,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.025,
+          opacity: 0.35 + Math.random() * 0.5,
+          kind
+        });
+      }
+    }
+
+    function drawBg() {
+      bgCtx.clearRect(0, 0, bgW, bgH);
+      for (const p of bgItems) {
+        p.y += p.speedY;
+        p.x += p.drift + Math.sin(p.y * 0.015) * 0.3;
+        p.angle += p.spin;
+
+        if (p.y > bgH + 30) {
+          p.y = -25;
+          p.x = Math.random() * bgW;
+        }
+        if (p.x < -30) p.x = bgW + 25;
+        if (p.x > bgW + 30) p.x = -25;
+
+        bgCtx.save();
+        bgCtx.globalAlpha = p.opacity;
+        bgCtx.translate(p.x, p.y);
+        bgCtx.rotate(p.angle);
+
+        if (p.kind === 'snow') {
+          bgCtx.fillStyle = '#fff8ea';
+          bgCtx.beginPath();
+          bgCtx.arc(0, 0, p.size, 0, Math.PI * 2);
+          bgCtx.fill();
+        } else if (p.kind === 'cookie') {
+          bgCtx.font = `${p.size}px sans-serif`;
+          bgCtx.textAlign = 'center';
+          bgCtx.textBaseline = 'middle';
+          bgCtx.fillText('🍪', 0, 0);
+        } else {
+          bgCtx.font = `${p.size}px sans-serif`;
+          bgCtx.textAlign = 'center';
+          bgCtx.textBaseline = 'middle';
+          bgCtx.fillText('✨', 0, 0);
+        }
+        bgCtx.restore();
+      }
+      requestAnimationFrame(drawBg);
+    }
+
+    // -----------------------------
+    // ANIMAZIONE CORIANDOLI / ESPLOSIONE
+    // -----------------------------
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    const fxParticles = [];
+    const fxColors = ['#f4c95d', '#d4a373', '#c1121f', '#fdf6e3', '#52b788', '#6e3b28'];
+    const fxEmojis = ['🍪', '✨', '🎄', '🍫', '❄️'];
+
+    function burstConfetti(amount = 40, big = false) {
+      const originX = bgW / 2;
+      const originY = big ? bgH * 0.48 : bgH * 0.42;
+      for (let i = 0; i < amount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = (big ? 3.5 : 2.2) + Math.random() * (big ? 8 : 5.5);
+        const isEmoji = Math.random() > 0.65;
+        fxParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (big ? 4.2 : 2.8),
+          gravity: 0.18 + Math.random() * 0.08,
+          size: isEmoji ? 18 + Math.random() * 10 : 6 + Math.random() * 6,
+          color: fxColors[Math.floor(Math.random() * fxColors.length)],
+          emoji: fxEmojis[Math.floor(Math.random() * fxEmojis.length)],
+          isEmoji,
+          rotation: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.25,
+          life: 1,
+          decay: 0.008 + Math.random() * 0.01
+        });
+      }
+    }
+
+    function drawFx() {
+      fxCtx.clearRect(0, 0, bgW, bgH);
+      for (let i = fxParticles.length - 1; i >= 0; i--) {
+        const p = fxParticles[i];
+        p.vy += p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.spin;
+        p.life -= p.decay;
+
+        if (p.life <= 0) {
+          fxParticles.splice(i, 1);
+          continue;
+        }
+
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, p.life);
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rotation);
+
+        if (p.isEmoji) {
+          fxCtx.font = `${p.size}px sans-serif`;
+          fxCtx.textAlign = 'center';
+          fxCtx.textBaseline = 'middle';
+          fxCtx.fillText(p.emoji, 0, 0);
+        } else {
+          fxCtx.fillStyle = p.color;
+          fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        }
+        fxCtx.restore();
+      }
+      requestAnimationFrame(drawFx);
+    }
+
+    // Inizializzazione
+    window.addEventListener('resize', () => {
+      resizeCanvases();
+      createBgItems();
+    });
+
+    window.addEventListener('load', () => {
+      resizeCanvases();
+      createBgItems();
+      drawBg();
+      drawFx();
+    });
+  </script>
+</body>
+</html>
